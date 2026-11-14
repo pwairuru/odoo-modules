@@ -133,7 +133,7 @@ class TestClientTool(AITestCommon):
 
     def test_only_the_pending_actions_of_the_owner_can_be_answered(self):
         reader = new_test_user(
-            self.env, login='client-reader', groups='base.group_user'
+            self.env, login='client-reader', groups='muk_ai.group_ai_user'
         )
         fresh = self._session()
         with self._paused(self._click('c0'), self._click('c1')) as (session, _):

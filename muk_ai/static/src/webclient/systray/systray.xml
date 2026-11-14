@@ -2,7 +2,7 @@
 <templates xml:space="preserve">
 
     <t t-name="muk_ai.Systray">
-        <Dropdown position="'bottom-end'" menuClass="'mk_systray_menu'">
+        <Dropdown t-if="this.state.hasAccess" position="'bottom-end'" menuClass="'mk_systray_menu'">
             <button class="mk_systray_btn btn btn-link d-inline-flex align-items-center justify-content-center position-relative h-100 lh-1" title="AI Assistant" t-ref="this.button">
                 <span class="mk_systray_icon_wrap position-relative d-inline-flex">
                     <span class="mk_icon_ai align-top"/>

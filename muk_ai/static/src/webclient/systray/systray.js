@@ -17,6 +17,7 @@ import { debounce } from '@web/core/utils/timing';
 
 import { AIChatPlugin } from '@muk_ai/core/chat_plugin/chat_plugin';
 import { statusInfo } from '@muk_ai/core/utils/utils';
+import { user } from '@web/core/user';
 
 const LIMIT = 8;
 
@@ -26,7 +27,7 @@ export class MukAISystray extends Component {
     static components = { Dropdown, DropdownItem };
     chat = usePlugin(AIChatPlugin);
     button = signal.ref();
-    state = proxy({ ids: [], loaded: false });
+    state = proxy({ ids: [], loaded: false, hasAccess: false });
     statusInfo = statusInfo;
     hotkeys = isMacOS()
         ? ['Ctrl+Shift+B', 'Ctrl+Shift+F']
@@ -36,7 +37,18 @@ export class MukAISystray extends Component {
             leading: true,
             trailing: true,
         });
-        onWillStart(() => Promise.all([this.reload(), this.chat.loadBadge()]));
+        onWillStart(async () => {
+            const [aiUser, admin] = await Promise.all([
+                user.hasGroup('muk_ai.group_ai_user'),
+                user.hasGroup('base.group_system'),
+            ]);
+            this.state.hasAccess = aiUser || admin;
+            if (this.state.hasAccess) {
+                await Promise.all([this.reload(), this.chat.loadBadge()]);
+            } else {
+                this.state.loaded = true;
+            }
+        });
         onWillDestroy(() => reload.cancel());
         useListener(this.chat.events, 'created', reload);
         useListener(this.chat.events, 'session_state', ({ detail }) => {
@@ -91,6 +103,9 @@ export class MukAISystray extends Component {
         });
     }
     async newChat() {
+        if (!this.state.hasAccess) {
+            return;
+        }
         this.chat.openWindow(await this.chat.createSession());
     }
 }

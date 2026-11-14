@@ -10,7 +10,7 @@
         muk_mcp tool registry your external AI clients use - one source
         of truth, one permission model, one audit trail.
     """,
-    'version': '20.0.1.26.0',
+    'version': '20.0.1.27.0',
     'category': 'Productivity',
     'license': 'LGPL-3',
     'author': 'MuK IT',
@@ -27,6 +27,7 @@
         'muk_mcp',
     ],
     'data': [
+        'security/groups.xml',
         'security/ir.access.csv',
         'data/provider.xml',
         'data/model.xml',

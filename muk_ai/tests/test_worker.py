@@ -74,7 +74,7 @@ class TestWorker(AITestCommon):
         owner = new_test_user(
             self.env,
             login='ai_worker_owner',
-            groups='base.group_user',
+            groups='muk_ai.group_ai_user',
             company_ids=[Command.set([self.env.company.id, branch.id])],
         )
         session = (
@@ -108,7 +108,7 @@ class TestWorker(AITestCommon):
 
     def test_the_worker_cron_runs_one_pending_session_per_run(self):
         other = new_test_user(
-            self.env, login='ai_worker_other', groups='base.group_user'
+            self.env, login='ai_worker_other', groups='muk_ai.group_ai_user'
         )
         settled = [
             self._session(state=state, conversation=[USER])
@@ -371,7 +371,7 @@ class TestRequestThreadBudget(HttpCase):
     # ----------------------------------------------------------
 
     def test_a_request_thread_runs_the_turn_past_the_cron_limit(self):
-        user = new_test_user(self.env, login='ai_budget_user', groups='base.group_user')
+        user = new_test_user(self.env, login='ai_budget_user', groups='muk_ai.group_ai_user')
         sessions = self.env['muk_ai.session'].with_user(user)
         with (
             patch.object(

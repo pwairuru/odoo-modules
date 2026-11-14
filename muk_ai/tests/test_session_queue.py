@@ -165,7 +165,7 @@ class TestSessionQueue(AITestCommon):
 
     def test_a_reader_never_sees_the_owner_queue(self):
         reader = new_test_user(
-            self.env, login='ai_queue_reader', groups='base.group_user'
+            self.env, login='ai_queue_reader', groups='muk_ai.group_ai_user'
         )
         session = self._session(
             state='running', share_user_ids=[Command.link(reader.id)]

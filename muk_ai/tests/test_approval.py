@@ -258,7 +258,7 @@ class TestApproval(AITestCommon):
 
     def test_a_preview_hides_what_the_user_cannot_read(self):
         restricted = new_test_user(
-            self.env, login='approval-restricted', groups='base.group_user'
+            self.env, login='approval-restricted', groups='muk_ai.group_ai_user'
         )
         secret = self.env['ir.config_parameter'].create(
             {'key': 'muk_ai.approval_probe', 'value': 'TOP-SECRET'}
@@ -342,7 +342,7 @@ class TestApproval(AITestCommon):
                 )
 
     def test_an_approval_for_the_session_is_remembered_there_only(self):
-        heir = new_test_user(self.env, login='approval-heir', groups='base.group_user')
+        heir = new_test_user(self.env, login='approval-heir', groups='muk_ai.group_ai_user')
         for name, follow_up, remembered in (
             ('same chat', lambda chat: chat, True),
             ('another chat', lambda chat: self._session(), False),

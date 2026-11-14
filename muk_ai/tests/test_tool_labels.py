@@ -5,7 +5,7 @@ class TestToolLabels(TransactionCase):
     """Verify the names tool cards show for the models and fields a call names."""
 
     def test_an_employee_gets_the_names_of_models_and_fields(self):
-        user = new_test_user(self.env, login='tool-labels', groups='base.group_user')
+        user = new_test_user(self.env, login='tool-labels', groups='muk_ai.group_ai_user')
         labels = (
             self.env['ir.model']
             .with_user(user)

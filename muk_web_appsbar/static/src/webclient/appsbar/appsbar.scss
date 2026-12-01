@@ -93,12 +93,14 @@
                 background-color: $mk-appbar-background;
                 box-shadow: 8px 0 24px rgba(0, 0, 0, 0.35);
                 border-radius: 0 8px 8px 0;
+                max-height: 100%;
+                overflow-y: auto;
             }
             .mk_apps_sidebar_name {
                 display: inline;
             }
             .mk_apps_sidebar_icon {
-                margin-right: 5px;
+                margin-right: 5px !important;
             }
             .mk_apps_sidebar_logo {
                 display: block;

@@ -21,7 +21,8 @@ that user chose and with the company logo at its foot.
   and marks the one you are in.
 - **Your own order**: on Enterprise, the order of the home menu is the order of
   the bar.
-- **Each user sets the width**: large with names, small with icons, or hidden,
+- **Each user sets the width**: large with names, small with icons, hover
+  (icons until hovered or focused, then names as an overlay), or hidden,
   in that user's own preferences.
 - **A logo per company**: an image on the company fills the foot of the bar and
   follows the active company.
@@ -32,7 +33,8 @@ that user chose and with the company logo at its foot.
 
 1. Install the module from **Apps**.
 2. Set the company image in **Settings > General Settings**, under AppsBar.
-3. Each user picks a size in **My Preferences > Sidebar Type**.
+3. Each user picks a size in **My Preferences > Sidebar Type** (Large, Small,
+   Hover or Invisible).
 
 ## Support
 

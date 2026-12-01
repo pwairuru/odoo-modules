@@ -68,6 +68,11 @@ msgid "Large"
 msgstr "Grand"
 
 #. module: muk_web_appsbar
+#: model:ir.model.fields.selection,name:muk_web_appsbar.selection__res_users__sidebar_type__hover
+msgid "Hover"
+msgstr "Survol"
+
+#. module: muk_web_appsbar
 #. odoo-javascript
 #: code:addons/muk_web_appsbar/static/src/webclient/appsbar/appsbar.xml:0
 msgid "Logo"

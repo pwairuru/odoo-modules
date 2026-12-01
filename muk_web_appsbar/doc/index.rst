@@ -28,7 +28,9 @@ Configuration
 =============
 
 Each user can define in their profile the display of the sidebar. The options
-are to show the large version, the small version, or hide the sidebar completely.
+are to show the large version, the small version, the hover-expand version
+(icons until hovered or focused, then names as an overlay), or hide the
+sidebar completely.
 In addition, an image can be added for each company, which is displayed at the
 bottom of the sidebar.
 

@@ -12,3 +12,8 @@ class TestResUsers(TransactionCase):
         user = new_test_user(self.env, login='appsbar_pref', groups='base.group_user')
         user.with_user(user).write({'sidebar_type': 'small'})
         self.assertEqual(user.sidebar_type, 'small')
+
+    def test_user_updates_own_sidebar_type_hover(self):
+        user = new_test_user(self.env, login='appsbar_hover', groups='base.group_user')
+        user.with_user(user).write({'sidebar_type': 'hover'})
+        self.assertEqual(user.sidebar_type, 'hover')

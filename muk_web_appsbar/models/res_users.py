@@ -8,7 +8,7 @@ class ResUsers(models.Model):
 
     _inherit = 'res.users'
     _explanation = (
-        'Users also choose how the apps sidebar is shown: large, small or invisible.'
+        'Users also choose how the apps sidebar is shown: large, small, hover-expand or invisible.'
     )
 
     # ----------------------------------------------------------
@@ -19,6 +19,7 @@ class ResUsers(models.Model):
         selection=[
             ('invisible', 'Invisible'),
             ('small', 'Small'),
+            ('hover', 'Hover'),
             ('large', 'Large'),
         ],
         string='Sidebar Type',

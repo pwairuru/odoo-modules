@@ -16,7 +16,7 @@ class TestWebClientLayout(HttpCase):
             groups='base.group_user',
         )
         self.authenticate('appsbar_layout', 'appsbar_layout')
-        for sidebar_type in ('small', 'invisible', 'large'):
+        for sidebar_type in ('small', 'invisible', 'large', 'hover'):
             with self.subTest(sidebar_type=sidebar_type):
                 user.sidebar_type = sidebar_type
                 body = self.url_open('/odoo', timeout=120).text

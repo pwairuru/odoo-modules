@@ -60,6 +60,52 @@
 .mk_sidebar_type_invisible {
     --mk-sidebar-width: 0;
 }
+.mk_sidebar_type_hover {
+    --mk-sidebar-width: #{$mk-sidebar-small-width};
+    --mk-appbar-inset: 4px;
+    --mk-appbar-pad: 8px;
+    .mk_apps_sidebar_name {
+        display: none;
+    }
+    .mk_apps_sidebar_icon {
+        margin-right: 0 !important;
+    }
+    .mk_apps_sidebar_logo {
+        display: none;
+    }
+}
+// Hover-expand overlay (large screens only): the grid column stays at the
+// small width so content never shifts; the inner sidebar floats over the
+// content edge while hovered or keyboard/touch focused.
+@include media-breakpoint-up(lg) {
+    .mk_sidebar_type_hover .mk_apps_sidebar_panel {
+        position: relative;
+        &:hover,
+        &:focus-within {
+            overflow: visible;
+            z-index: 1050;
+            .mk_apps_sidebar {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: $mk-sidebar-large-width;
+                background-color: $mk-appbar-background;
+                box-shadow: 8px 0 24px rgba(0, 0, 0, 0.35);
+                border-radius: 0 8px 8px 0;
+            }
+            .mk_apps_sidebar_name {
+                display: inline;
+            }
+            .mk_apps_sidebar_icon {
+                margin-right: 5px;
+            }
+            .mk_apps_sidebar_logo {
+                display: block;
+            }
+        }
+    }
+}
 .o_home_menu_background {
     --mk-sidebar-width: 0;
 }
@@ -78,16 +124,21 @@
             display: none;
         }
     }
+    .mk_sidebar_type_hover {
+        --mk-sidebar-width: #{$mk-sidebar-small-width};
+    }
 }
 @include media-breakpoint-down(md) {
     .mk_sidebar_type_large,
-    .mk_sidebar_type_small {
+    .mk_sidebar_type_small,
+    .mk_sidebar_type_hover {
         --mk-sidebar-width: 0;
     }
 }
 @media print {
     .mk_sidebar_type_large,
-    .mk_sidebar_type_small {
+    .mk_sidebar_type_small,
+    .mk_sidebar_type_hover {
         --mk-sidebar-width: 0;
     }
 }

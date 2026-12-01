@@ -48,6 +48,24 @@ beforeEach(() => {
 });
 
 test.tags('muk_web_appsbar');
+test('hover mode ships overlay styles', async () => {
+    await mountWebClient();
+    const texts = [];
+    for (const sheet of document.styleSheets) {
+        let cssRules;
+        try {
+            cssRules = sheet.cssRules;
+        } catch {
+            continue;
+        }
+        for (const rule of cssRules) {
+            texts.push(rule.cssText);
+        }
+    }
+    expect(texts.some((t) => t.includes('mk_sidebar_type_hover'))).toBe(true);
+});
+
+test.tags('muk_web_appsbar');
 test('web client renders the installed apps in the sidebar', async () => {
     await mountWebClient();
     expect('.o_web_client > .mk_apps_sidebar_panel').toHaveCount(1);

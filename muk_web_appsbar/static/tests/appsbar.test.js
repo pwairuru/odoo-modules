@@ -47,6 +47,50 @@ beforeEach(() => {
     patchActiveCompany({ has_appsbar_image: false });
 });
 
+/**
+ * Stub `matchMedia` so the AppsBar sees (or stops seeing) a touch-only
+ * device. Returns the fake MediaQueryList so tests can fire `change`.
+ */
+function patchHoverNone(matches) {
+    const listeners = new Set();
+    const realMatchMedia = window.matchMedia.bind(window);
+    const mql = {
+        matches,
+        media: '(hover: none)',
+        addEventListener: (type, cb) => listeners.add(cb),
+        removeEventListener: (type, cb) => listeners.delete(cb),
+        addListener: (cb) => listeners.add(cb),
+        removeListener: (cb) => listeners.delete(cb),
+        _dispatch(next) {
+            mql.matches = next;
+            for (const cb of listeners) {
+                cb({ matches: next });
+            }
+        },
+    };
+    patchWithCleanup(window, {
+        // only fake the touch query; everything else delegates to the browser
+        matchMedia: (query) => (query === '(hover: none)' ? mql : realMatchMedia(query)),
+    });
+    return mql;
+}
+
+function overlaySharesExpandedStyle() {
+    const texts = [];
+    for (const sheet of document.styleSheets) {
+        let cssRules;
+        try {
+            cssRules = sheet.cssRules;
+        } catch {
+            continue;
+        }
+        for (const rule of cssRules) {
+            texts.push(rule.cssText);
+        }
+    }
+    return texts.some((t) => t.includes('mk_expanded'));
+}
+
 test.tags('muk_web_appsbar');
 test('hover mode ships overlay styles', async () => {
     await mountWebClient();
@@ -111,4 +155,39 @@ test('sidebar shows the image of the active company', async () => {
     expect(queryOne('.mk_apps_sidebar_logo img').dataset.src).toInclude(
         '/web/image?model=res.company&field=appbar_image&id=7',
     );
+});
+
+test.tags('muk_web_appsbar');
+test('touch tap expands overlay without opening app', async () => {
+    const mql = patchHoverNone(true);
+    await mountWebClient();
+    expect('.mk_apps_sidebar_panel.mk_expanded').toHaveCount(0);
+    // the touch-locked state reuses the hover overlay styles
+    expect(overlaySharesExpandedStyle()).toBe(true);
+    // first tap expands the overlay without navigating
+    expect('.test_client_action').toHaveText('ClientAction_Alpha');
+    await contains('.mk_apps_sidebar_menu .nav-link:contains(Beta)').click();
+    await animationFrame();
+    expect('.mk_apps_sidebar_panel.mk_expanded').toHaveCount(1);
+    expect('.test_client_action').toHaveText('ClientAction_Alpha');
+    // tap outside the sidebar collapses the overlay without navigating
+    document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    await animationFrame();
+    expect('.mk_apps_sidebar_panel.mk_expanded').toHaveCount(0);
+    expect('.test_client_action').toHaveText('ClientAction_Alpha');
+    // expand again: second tap on an app opens it and collapses the overlay
+    await contains('.mk_apps_sidebar_menu .nav-link:contains(Beta)').click();
+    await animationFrame();
+    expect('.mk_apps_sidebar_panel.mk_expanded').toHaveCount(1);
+    await contains('.mk_apps_sidebar_menu .nav-link:contains(Beta)').click();
+    await animationFrame();
+    expect('.test_client_action').toHaveText('ClientAction_Beta');
+    expect('.mk_apps_sidebar_panel.mk_expanded').toHaveCount(0);
+    // leaving touch mode drops a locked overlay
+    await contains('.mk_apps_sidebar_menu .nav-link:contains(Alpha)').click();
+    await animationFrame();
+    expect('.mk_apps_sidebar_panel.mk_expanded').toHaveCount(1);
+    mql._dispatch(false);
+    await animationFrame();
+    expect('.mk_apps_sidebar_panel.mk_expanded').toHaveCount(0);
 });

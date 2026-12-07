@@ -81,7 +81,8 @@
     .mk_sidebar_type_hover .mk_apps_sidebar_panel {
         position: relative;
         &:hover,
-        &:focus-within {
+        &:focus-within,
+        &.mk_expanded {
             overflow: visible;
             z-index: 1050;
             .mk_apps_sidebar {

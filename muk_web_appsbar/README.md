@@ -23,7 +23,9 @@ that user chose and with the company logo at its foot.
   the bar.
 - **Each user sets the width**: large with names, small with icons, hover
   (icons until hovered or focused, then names as an overlay), or hidden,
-  in that user's own preferences.
+  in that user's own preferences. On touch devices the first tap expands
+  the hover overlay, a second tap opens the app, and tapping outside closes
+  it; desktop behavior is unchanged.
 - **A logo per company**: an image on the company fills the foot of the bar and
   follows the active company.
 

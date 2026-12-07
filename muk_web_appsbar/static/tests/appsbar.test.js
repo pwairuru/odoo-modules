@@ -191,3 +191,14 @@ test('touch tap expands overlay without opening app', async () => {
     await animationFrame();
     expect('.mk_apps_sidebar_panel.mk_expanded').toHaveCount(0);
 });
+
+test.tags('muk_web_appsbar');
+test('desktop click opens app without expanding overlay', async () => {
+    patchHoverNone(false);
+    await mountWebClient();
+    expect('.test_client_action').toHaveText('ClientAction_Alpha');
+    await contains('.mk_apps_sidebar_menu .nav-link:contains(Beta)').click();
+    await animationFrame();
+    expect('.test_client_action').toHaveText('ClientAction_Beta');
+    expect('.mk_apps_sidebar_panel.mk_expanded').toHaveCount(0);
+});
